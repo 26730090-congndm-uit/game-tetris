@@ -2,6 +2,7 @@
 #include <conio.h>
 #include <cstdlib>
 #include <ctime>
+#include "tetris.h"
 
 using namespace std;
 #define H 20
