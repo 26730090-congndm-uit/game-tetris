@@ -12,6 +12,7 @@ const char KEY_DOWN   = 's';
 const char KEY_RIGHT  = 'd';
 const char KEY_PAUSE  = ' ';
 const char KEY_QUIT   = 'c';
+const char KEY_RESTART = 'r';  // choi lai
 
 // Tốc độ rơi (ms)
 const int FALL_SPEED  = 500;
@@ -19,6 +20,14 @@ const int CLEAR_DELAY = 200;
 
 // Số lượng khối mẫu
 const int NUM_BLOCKS  = 7;
+
+// Các trạng thái chính của game
+enum GameState {
+    STATE_START,
+    STATE_PLAYING,
+    STATE_PAUSED,
+    STATE_GAMEOVER
+};
 
 // Cấu trúc 1 khối đang rơi
 struct Piece {
