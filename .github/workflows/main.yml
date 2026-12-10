@@ -10,7 +10,7 @@ jobs:
 
       - name: Compile C++
         shell: bash
-        run: g++ *.cpp -o tetris.exe
+        run: g++ -static *.cpp -o tetris.exe
 
       - name: Upload executable
         uses: actions/upload-artifact@v4
