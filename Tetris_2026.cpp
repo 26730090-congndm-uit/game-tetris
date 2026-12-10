@@ -84,6 +84,7 @@ int main()
     srand(time(0));
     x = 5; y = 0; b = rand()%NUM_BLOCKS;
     initBoard();
+    int tick = 0;
     while (1){
         boardDelBlock();
         if (kbhit()){
@@ -97,15 +98,18 @@ int main()
             }
             if (c == KEY_QUIT) break;
         }
-        if (canMove(0,1)) y++;
-        else{
-            block2Board();
-            removeLine();
-            x = 5; y = 0; b = rand()%NUM_BLOCKS;
+        if (++tick >= FALL_SPEED / 50){
+            tick = 0;
+            if (canMove(0,1)) y++;
+            else{
+                block2Board();
+                removeLine();
+                x = 5; y = 0; b = rand()%NUM_BLOCKS;
+            }
         }
         block2Board();
         draw();
-        _sleep(FALL_SPEED);
+        _sleep(50);
     }
     return 0;
 }

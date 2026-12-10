@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include <windows.h>
 #include "board.h"
 
 using namespace std;
@@ -12,7 +13,8 @@ void initBoard() {
 }
 
 void draw() {
-    system("cls");
+    COORD pos = {0, 0};
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), pos);
 
     for (int i = 0; i < H; i++, cout << endl)
         for (int j = 0; j < W; j++) cout << board[i][j];
