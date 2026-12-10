@@ -1,78 +1,53 @@
 #include <iostream>
 #include <conio.h>
+#include <cstdlib>
+#include <ctime>
+#include <cctype>
+#include "tetris.h"
+#include "board.h"
 
 using namespace std;
-#define H 20
-#define W 15
 char board[H][W] = {};
 
 int x, y, b;
-char blocks[][4][4] ={
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'I','I','I','I'},
-         {' ',' ',' ',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','T',' ',' '},
-         {'T','T','T',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','S','S',' '},
-         {'S','S',' ',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'Z','Z',' ',' '},
-         {' ','Z','Z',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'J',' ',' ',' '},
-         {'J','J','J',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ',' ','L',' '},
-         {'L','L','L',' '},
-         {' ',' ',' ',' '}}
+char blocks[7][4][4] = {
+    // I
+    {{' ',' ',' ',' '},
+     {'I','I','I','I'},
+     {' ',' ',' ',' '},
+     {' ',' ',' ',' '}},
+    // O
+    {{' ',' ',' ',' '},
+     {' ','O','O',' '},
+     {' ','O','O',' '},
+     {' ',' ',' ',' '}},
+    // T
+    {{' ',' ',' ',' '},
+     {' ','T',' ',' '},
+     {'T','T','T',' '},
+     {' ',' ',' ',' '}},
+    // S
+    {{' ',' ',' ',' '},
+     {' ','S','S',' '},
+     {'S','S',' ',' '},
+     {' ',' ',' ',' '}},
+    // Z
+    {{' ',' ',' ',' '},
+     {'Z','Z',' ',' '},
+     {' ','Z','Z',' '},
+     {' ',' ',' ',' '}},
+    // J
+    {{' ',' ',' ',' '},
+     {'J',' ',' ',' '},
+     {'J','J','J',' '},
+     {' ',' ',' ',' '}},
+    // L
+    {{' ',' ',' ',' '},
+     {' ',' ','L',' '},
+     {'L','L','L',' '},
+     {' ',' ',' ',' '}}
 };
+
 bool canMove(int dx, int dy){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
@@ -84,69 +59,57 @@ bool canMove(int dx, int dy){
             }
     return true;
 }
-void block2Board(){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ')
-                board[y+i][x+j] = blocks[b][i][j];
-}
-void boardDelBlock(){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ')
-                board[y+i][x+j] = ' ';
-}
-void initBoard(){
-    for (int i = 0 ; i < H ; i++)
-        for (int j = 0 ; j < W ; j++)
-            if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
-            else board[i][j] = ' ';
-}
-void draw(){
-    system("cls");
+void rotateBlock(){
+    char tmp[4][4];
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            tmp[j][3 - i] = blocks[b][i][j];
 
-    for (int i = 0 ; i < H ; i++, cout<<endl)
-        for (int j = 0 ; j < W ; j++) cout<<board[i][j];
-}
-void removeLine(){
-    int i,j;
-    for (i = H-2 ; i > 0 ; i-- ){
-        for (j = 0 ; j < W ; j++)
-            if (board[i][j] == ' ') break;
-        if (j == W){
-            for (int ii = i ; ii > 0 ; ii--)
-                for (int jj = 0; jj < W; jj++)
-                    board[ii][jj] = board[ii-1][jj];
-            i++;
-            draw();
-            _sleep(200);
-        }
-    }
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            if (tmp[i][j] != ' ') {
+                int xt = x + j;
+                int yt = y + i;
+                if (xt < 1 || xt >= W-1 || yt < 1 || yt >= H-1) return;
+                if (board[yt][xt] != ' ') return;
+            }
+
+    for (int i = 0; i < 4; i++)
+        for (int j = 0; j < 4; j++)
+            blocks[b][i][j] = tmp[i][j];
 }
 
 int main()
 {
     srand(time(0));
-    x = 5; y = 0; b = rand()%7;
+    x = 5; y = 0; b = rand()%NUM_BLOCKS;
     initBoard();
+    int tick = 0;
     while (1){
         boardDelBlock();
         if (kbhit()){
-            char c = getch();
-            if (c == 'a' && canMove(-1,0)) x--;
-            if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 'x' && canMove( 0,1)) y++;
-            if (c == 'q') break;
+            char c = tolower(getch());
+            if (c == KEY_ROTATE) rotateBlock();
+            if (c == KEY_LEFT  && canMove(-1,0)) x--;
+            if (c == KEY_RIGHT && canMove( 1,0)) x++;
+            if (c == KEY_DOWN  && canMove( 0,1)) y++;
+            if (c == KEY_PAUSE) {
+                while (getch() != KEY_PAUSE) {}
+            }
+            if (c == KEY_QUIT) break;
         }
-        if (canMove(0,1)) y++;
-        else{
-            block2Board();
-            removeLine();
-            x = 5; y = 0; b = rand()%7;
+        if (++tick >= FALL_SPEED / 50){
+            tick = 0;
+            if (canMove(0,1)) y++;
+            else{
+                block2Board();
+                removeLine();
+                x = 5; y = 0; b = rand()%NUM_BLOCKS;
+            }
         }
         block2Board();
         draw();
-        _sleep(500);
+        _sleep(50);
     }
     return 0;
 }
