@@ -30,5 +30,6 @@ struct Piece {
 // Khai báo extern cho bàn chơi và mảng 7 khối mẫu
 extern char board[H][W];
 extern char blocks[NUM_BLOCKS][4][4];
+extern int x, y, b;
 
 #endif // TETRIS_H
