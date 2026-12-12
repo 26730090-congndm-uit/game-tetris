@@ -1,3 +1,3 @@
 #pragma once
 
-inline int counter() { return 12; }
+inline int counter() { return 13; }
