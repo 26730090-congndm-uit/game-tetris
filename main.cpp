@@ -119,6 +119,7 @@ int main()
     srand(time(0));
     x = 5; y = 0; b = rand()%7;
     initBoard();
+    // Vòng lặp game: xoá khối, đọc phím, cho khối rơi, vẽ lại
     while (1){
         boardDelBlock();
         if (kbhit()){
