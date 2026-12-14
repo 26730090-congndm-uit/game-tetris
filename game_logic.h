@@ -42,7 +42,7 @@ inline void removeLine(int& score, int& speed) {
             }
             i++;
             draw();
-            _sleep(CLEAR_DELAY);
+            Sleep(CLEAR_DELAY);
         }
     }
 
