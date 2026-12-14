@@ -21,7 +21,14 @@ void gotoXY(int col, int row) {
 }
 
 void clearScreen() {
-    system("cls");
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    if (!GetConsoleScreenBufferInfo(h, &csbi)) return;
+    DWORD cells = csbi.dwSize.X * csbi.dwSize.Y;
+    DWORD written;
+    COORD home = {0, 0};
+    FillConsoleOutputCharacterA(h, ' ', cells, home, &written);
+    SetConsoleCursorPosition(h, home);
 }
 
 void drawStartScreen() {
