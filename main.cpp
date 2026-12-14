@@ -1,5 +1,7 @@
 #include <iostream>
 #include <conio.h>
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 #define H 20
@@ -73,6 +75,7 @@ char blocks[][4][4] ={
          {'L','L','L',' '},
          {' ',' ',' ',' '}}
 };
+// Kiểm tra khối hiện tại có di chuyển được tới (x+dx, y+dy) không
 bool canMove(int dx, int dy){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
@@ -84,24 +87,28 @@ bool canMove(int dx, int dy){
             }
     return true;
 }
+// Ghi khối hiện tại vào bàn chơi
 void block2Board(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
             if (blocks[b][i][j] != ' ')
                 board[y+i][x+j] = blocks[b][i][j];
 }
+// Xoá khối hiện tại khỏi bàn chơi trước khi di chuyển
 void boardDelBlock(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
             if (blocks[b][i][j] != ' ')
                 board[y+i][x+j] = ' ';
 }
+// Khởi tạo bàn chơi: viền là #, bên trong là ô trống
 void initBoard(){
     for (int i = 0 ; i < H ; i++)
         for (int j = 0 ; j < W ; j++)
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
+// Xoá màn hình và in lại toàn bộ bàn chơi
 void draw(){
     system("cls");
 
@@ -114,6 +121,7 @@ int main()
     srand(time(0));
     x = 5; y = 0; b = rand()%7;
     initBoard();
+    // Vòng lặp game: xoá khối, đọc phím, cho khối rơi, vẽ lại
     while (1){
         boardDelBlock();
         if (kbhit()){
