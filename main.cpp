@@ -85,6 +85,7 @@ bool canMove(int dx, int dy){
             }
     return true;
 }
+// Ghi khối hiện tại vào bàn chơi
 void block2Board(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
