@@ -73,6 +73,7 @@ char blocks[][4][4] ={
          {'L','L','L',' '},
          {' ',' ',' ',' '}}
 };
+// Kiểm tra khối hiện tại có di chuyển được tới (x+dx, y+dy) không
 bool canMove(int dx, int dy){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
