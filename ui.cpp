@@ -1,5 +1,7 @@
 #include <iostream>
 #include <cstdlib>
+#include <iomanip>
+#include <string>
 #include <windows.h>
 #include "ui.h"
 
@@ -55,35 +57,43 @@ void drawStartScreen() {
     cout << "--------------------------------------------" << endl;
 }
 
-void drawSidePanel(GameState state, int score) {
-    int col = W + 3; // Vẽ cách mép phải bàn chơi 3 khoảng trắng
-
+void drawSidePanel(GameState state, int score, int speed) {
+    const int col = W * 2 + 3;
+    const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
-    if (state == STATE_PAUSED)   statusText = "PAUSED ";
-    if (state == STATE_GAMEOVER) statusText = "OVER   ";
+    if (state == STATE_PAUSED) statusText = "PAUSED";
+    if (state == STATE_GAMEOVER) statusText = "GAME OVER";
 
-    gotoXY(col, 0);  cout << "+-----------------------+";
-    gotoXY(col, 1);  cout << "|      TETRIS 2026      |";
-    gotoXY(col, 2);  cout << "+-----------------------+";
-    gotoXY(col, 3);  cout << "| Trang thai : " << statusText << "  |";
-    gotoXY(col, 4);  cout << "| Diem (Score): " << score << "      ";
-    gotoXY(col, 5);  cout << "+-----------------------+";
-    gotoXY(col, 6);  cout << "|      DIEU KHIEN       |";
-    gotoXY(col, 7);  cout << "|  W     : Xoay khoi    |";
-    gotoXY(col, 8);  cout << "|  A / D : Trai / Phai  |";
-    gotoXY(col, 9);  cout << "|  S     : Roi nhanh    |";
-    gotoXY(col, 10); cout << "|  Space : Tam dung     |";
-    gotoXY(col, 11); cout << "|  R     : Choi lai     |";
-    gotoXY(col, 12); cout << "|  C     : Thoat game   |";
-    gotoXY(col, 13); cout << "+-----------------------+";
+    auto drawLine = [col](int row, const string& text) {
+        gotoXY(col, row);
+        cout << "| " << left << setw(27) << text << " |";
+    };
 
-    // Hiện khung thông báo nổi bật khi đang Pause
+    gotoXY(col, 0); cout << border;
+    drawLine(1, "TETRIS 2026");
+    gotoXY(col, 2); cout << border;
+    drawLine(3, string("Status: ") + statusText);
+    drawLine(4, "Score: " + to_string(score));
+    drawLine(5, "Fall speed: " + to_string(speed) + " ms");
+    gotoXY(col, 6); cout << border;
+    drawLine(7, "CONTROLS");
+    drawLine(8, "W       Rotate");
+    drawLine(9, "A / D   Left / Right");
+    drawLine(10, "S       Soft drop");
+    drawLine(11, "Space   Pause / Resume");
+    drawLine(12, "R       Restart");
+    drawLine(13, "C       Quit");
+    gotoXY(col, 14); cout << border;
+
     if (state == STATE_PAUSED) {
-        gotoXY(col, 15); cout << ">>>  GAME DANG TAM DUNG  <<<";
-        gotoXY(col, 16); cout << "[Space] Tiep tuc | [R] Choi lai";
+        drawLine(16, "GAME PAUSED");
+        drawLine(17, "Space: Resume | R: Restart");
+    } else if (state == STATE_GAMEOVER) {
+        drawLine(16, "GAME OVER");
+        drawLine(17, "R: Restart | C: Quit");
     } else {
-        gotoXY(col, 15); cout << "                            ";
-        gotoXY(col, 16); cout << "                               ";
+        drawLine(16, "");
+        drawLine(17, "");
     }
 }
 

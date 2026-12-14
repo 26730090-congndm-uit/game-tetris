@@ -58,7 +58,7 @@ int main() {
                     block2Board();
                     state = STATE_PAUSED;
                     draw();
-                    drawSidePanel(state, score);
+                    drawSidePanel(state, score, speed);
                     continue;
                 }
                 if (c == KEY_RESTART) {
