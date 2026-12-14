@@ -32,5 +32,3 @@ g++ -static *.cpp -o tetris.exe
 ## Giao diện hiển thị
 
 Mỗi ô được vẽ bằng hai ký tự console để cân đối hơn: `##` cho viền, `[]` cho khối và khoảng trắng cho ô trống. Bảng bên phải hiển thị trạng thái, điểm, tốc độ rơi và phím điều khiển.
-
-Tài liệu giới thiệu và hướng dẫn chơi 4 trang, kèm hình minh họa, nằm trong `docs/huong-dan-tetris.html`.
