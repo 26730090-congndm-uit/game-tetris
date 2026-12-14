@@ -6,3 +6,10 @@
 ```
 g++ -static main.cpp -o tetris.exe
 ```
+
+## Phím điều khiển
+
+- `a`: sang trái
+- `d`: sang phải
+- `x`: rơi xuống
+- `q`: thoát
