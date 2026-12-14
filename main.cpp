@@ -95,7 +95,7 @@ int main() {
 
             block2Board();
             draw();
-            drawSidePanel(state, score);
+            drawSidePanel(state, score, speed);
             Sleep(50);
         }
         else if (state == STATE_PAUSED) {
