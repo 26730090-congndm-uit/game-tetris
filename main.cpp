@@ -1,4 +1,5 @@
 #include <iostream>
+#include <windows.h>
 #include <conio.h>
 #include <cstdlib>
 #include <ctime>
@@ -36,7 +37,7 @@ int main() {
 
     while (running) {
         if (state == STATE_START) {
-            char c = tolower(getch());
+            char c = tolower(_getch());
             if (c == KEY_QUIT) {
                 running = false;
             } else {
@@ -47,8 +48,8 @@ int main() {
         else if (state == STATE_PLAYING) {
             boardDelBlock();
 
-            if (kbhit()) {
-                char c = tolower(getch());
+            if (_kbhit()) {
+                char c = tolower(_getch());
                 if (c == KEY_ROTATE) rotateBlock();
                 if (c == KEY_LEFT  && canMove(-1, 0)) x--;
                 if (c == KEY_RIGHT && canMove( 1, 0)) x++;
@@ -95,10 +96,10 @@ int main() {
             block2Board();
             draw();
             drawSidePanel(state, score);
-            _sleep(50);
+            Sleep(50);
         }
         else if (state == STATE_PAUSED) {
-            char c = tolower(getch());
+            char c = tolower(_getch());
             if (c == KEY_PAUSE) {
                 state = STATE_PLAYING;
             } else if (c == KEY_RESTART) {
@@ -109,7 +110,7 @@ int main() {
             }
         }
         else if (state == STATE_GAMEOVER) {
-            char c = tolower(getch());
+            char c = tolower(_getch());
             if (c == KEY_RESTART) {
                 resetGame(tick, score, speed);
                 state = STATE_PLAYING;
