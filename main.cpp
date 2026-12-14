@@ -99,6 +99,7 @@ void boardDelBlock(){
             if (blocks[b][i][j] != ' ')
                 board[y+i][x+j] = ' ';
 }
+// Khởi tạo bàn chơi: viền là #, bên trong là ô trống
 void initBoard(){
     for (int i = 0 ; i < H ; i++)
         for (int j = 0 ; j < W ; j++)
