@@ -13,3 +13,8 @@ g++ -static main.cpp -o tetris.exe
 - `d`: sang phải
 - `x`: rơi xuống
 - `q`: thoát
+
+## Yêu cầu
+
+- Windows (dùng `conio.h`)
+- g++ (MinGW)
