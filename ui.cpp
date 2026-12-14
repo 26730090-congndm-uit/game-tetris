@@ -1,5 +1,4 @@
 #include <iostream>
-#include <cstdlib>
 #include <iomanip>
 #include <string>
 #include <windows.h>
@@ -62,7 +61,6 @@ void drawSidePanel(GameState state, int score, int speed) {
     const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
     if (state == STATE_PAUSED) statusText = "PAUSED";
-    if (state == STATE_GAMEOVER) statusText = "GAME OVER";
 
     auto drawLine = [col](int row, const string& text) {
         gotoXY(col, row);
@@ -88,9 +86,6 @@ void drawSidePanel(GameState state, int score, int speed) {
     if (state == STATE_PAUSED) {
         drawLine(16, "GAME PAUSED");
         drawLine(17, "Space: Resume | R: Restart");
-    } else if (state == STATE_GAMEOVER) {
-        drawLine(16, "GAME OVER");
-        drawLine(17, "R: Restart | C: Quit");
     } else {
         drawLine(16, "");
         drawLine(17, "");
