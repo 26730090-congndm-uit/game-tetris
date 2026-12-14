@@ -106,6 +106,7 @@ void initBoard(){
             if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
             else board[i][j] = ' ';
 }
+// Xoá màn hình và in lại toàn bộ bàn chơi
 void draw(){
     system("cls");
 
