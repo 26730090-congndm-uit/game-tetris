@@ -5,16 +5,21 @@
 #include "tetris.h"
 #include "board.h"
 
-inline void updateScoreAndLevel(int& score, int& level, int& lines, int linesCleared) {
-    if (linesCleared <= 0) return;
-    lines += linesCleared;
+// Cộng điểm theo số hàng xoá cùng lúc
+inline void updateScore(int& score, int linesCleared) {
     int basePoints[] = {0, 100, 300, 500, 800};
     int idx = (linesCleared > 4) ? 4 : linesCleared;
-    score += basePoints[idx] * level;
-    level = 1 + (lines / 10);
+    score += basePoints[idx];
 }
 
-inline void removeLineAndScore(int& score, int& level, int& lines) {
+// Mỗi hàng xoá được thì khối rơi nhanh hơn
+inline void updateSpeed(int& speed, int linesCleared) {
+    speed -= linesCleared * SPEED_STEP;
+    if (speed < MIN_SPEED) speed = MIN_SPEED;
+}
+
+// Xoá các hàng đầy, dồn hàng trên xuống, rồi cập nhật điểm và tốc độ rơi
+inline void removeLine(int& score, int& speed) {
     int linesCleared = 0;
 
     for (int i = H - 2; i >= 1; i--) {
@@ -41,21 +46,8 @@ inline void removeLineAndScore(int& score, int& level, int& lines) {
         }
     }
 
-    updateScoreAndLevel(score, level, lines, linesCleared);
-}
-
-inline bool isGameOver() {
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            if (blocks[b][i][j] != ' ') {
-                int xt = x + j;
-                int yt = y + i;
-                if (xt < 1 || xt >= W - 1 || yt >= H - 1) return true;
-                if (board[yt][xt] != ' ') return true;
-            }
-        }
-    }
-    return false;
+    updateScore(score, linesCleared);
+    updateSpeed(speed, linesCleared);
 }
 
 #endif // GAME_LOGIC_H
