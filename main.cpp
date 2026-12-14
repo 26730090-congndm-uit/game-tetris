@@ -12,12 +12,12 @@
 using namespace std;
 
 // Hàm tiện ích khởi tạo / chơi lại ván mới:
-void resetGame(int& tick, int& score, int& speed) {
+void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
     initBoard();
     x = 5;
     y = 1;
     b = rand() % NUM_BLOCKS;
-    tick = 0;
+    lastFall = GetTickCount64();
     score = 0;
     speed = FALL_SPEED;
     clearScreen();
@@ -28,7 +28,7 @@ int main() {
     hideCursor();
 
     GameState state = STATE_START;
-    int tick = 0;
+    ULONGLONG lastFall = GetTickCount64();
     int score = 0;
     int speed = FALL_SPEED;
     bool running = true;
@@ -41,14 +41,15 @@ int main() {
             if (c == KEY_QUIT) {
                 running = false;
             } else {
-                resetGame(tick, score, speed);
+                resetGame(lastFall, score, speed);
                 state = STATE_PLAYING;
             }
         }
         else if (state == STATE_PLAYING) {
             boardDelBlock();
 
-            if (_kbhit()) {
+            bool stateChanged = false;
+            while (_kbhit()) {
                 char c = tolower(_getch());
                 if (c == KEY_ROTATE) rotateBlock();
                 if (c == KEY_LEFT  && canMove(-1, 0)) x--;
@@ -59,20 +60,25 @@ int main() {
                     state = STATE_PAUSED;
                     draw();
                     drawSidePanel(state, score, speed);
-                    continue;
+                    stateChanged = true;
+                    break;
                 }
                 if (c == KEY_RESTART) {
-                    resetGame(tick, score, speed);
-                    continue;
+                    resetGame(lastFall, score, speed);
+                    stateChanged = true;
+                    break;
                 }
                 if (c == KEY_QUIT) {
                     running = false;
+                    stateChanged = true;
                     break;
                 }
             }
+            if (stateChanged) continue;
 
-            if (++tick >= speed / 50) {
-                tick = 0;
+            ULONGLONG now = GetTickCount64();
+            if (now - lastFall >= (ULONGLONG)speed) {
+                lastFall = now;
                 if (canMove(0, 1)) {
                     y++;
                 } else {
@@ -90,20 +96,22 @@ int main() {
                         drawGameOverScreen(score);
                         continue;
                     }
+                    lastFall = GetTickCount64();
                 }
             }
 
             block2Board();
             draw();
             drawSidePanel(state, score, speed);
-            Sleep(50);
+            Sleep(FRAME_DELAY);
         }
         else if (state == STATE_PAUSED) {
             char c = tolower(_getch());
             if (c == KEY_PAUSE) {
+                lastFall = GetTickCount64();
                 state = STATE_PLAYING;
             } else if (c == KEY_RESTART) {
-                resetGame(tick, score, speed);
+                resetGame(lastFall, score, speed);
                 state = STATE_PLAYING;
             } else if (c == KEY_QUIT) {
                 running = false;
@@ -112,7 +120,7 @@ int main() {
         else if (state == STATE_GAMEOVER) {
             char c = tolower(_getch());
             if (c == KEY_RESTART) {
-                resetGame(tick, score, speed);
+                resetGame(lastFall, score, speed);
                 state = STATE_PLAYING;
             } else if (c == KEY_QUIT) {
                 running = false;
