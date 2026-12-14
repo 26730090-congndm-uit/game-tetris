@@ -19,6 +19,7 @@ const int FALL_SPEED  = 500;   // tốc độ ban đầu
 const int MIN_SPEED   = 100;   // nhanh nhất
 const int SPEED_STEP  = 20;    // mỗi hàng xoá, thời gian rơi giảm bớt
 const int CLEAR_DELAY = 200;
+const int FRAME_DELAY = 15;    // chu kỳ cập nhật vòng lặp và đọc phím (ms)
 
 // Số lượng khối mẫu
 const int NUM_BLOCKS  = 7;
