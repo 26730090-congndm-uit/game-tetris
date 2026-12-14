@@ -13,7 +13,6 @@ g++ -static main.cpp -o tetris.exe
 - `d`: sang phải
 - `x`: rơi xuống
 - `q`: thoát
-- `r`: bắt đầu lại
 
 ## Yêu cầu
 
@@ -22,6 +21,8 @@ g++ -static main.cpp -o tetris.exe
 
 ## Giao diện
 
-Mỗi ô được vẽ bằng hai ký tự console để khung chơi và các khối trông cân đối hơn.
-Bảng bên phải hiển thị điểm, số hàng đã xóa, level, tốc độ rơi và trạng thái.
-Mỗi 10 hàng được xóa sẽ tăng level và tốc độ rơi; sau Game Over, nhấn `r` để chơi lại.
+Mỗi ô được vẽ bằng hai ký tự console: `##` cho viền, `[]` cho khối và khoảng trắng cho ô trống.
+Bảng bên phải căn chỉnh tốc độ rơi (500 ms mỗi nhịp), trạng thái và phím điều khiển.
+Mục điểm được dành chỗ trong bố cục nhưng phiên bản hiện tại chưa theo dõi điểm.
+
+Tài liệu giới thiệu và hướng dẫn chơi 4 trang nằm trong `docs/huong-dan-tetris.html`.
