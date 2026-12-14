@@ -199,7 +199,7 @@
         <svg viewBox="0 0 650 360" role="img" aria-labelledby="screenTitle screenDesc">
           <title id="screenTitle">Bố cục cửa sổ Tetris sau khi căn chỉnh</title>
           <desc id="screenDesc">Bàn chơi nằm bên trái; bảng điểm, tốc độ, trạng thái và điều khiển nằm thẳng hàng bên phải.</desc>
-          <rect x="5" y="5" width="640" height="350" rx="16" fill="#122843"/>
+          <rect x="5" y="5" width="640" height="410" rx="16" fill="#122843"/>
           <text x="30" y="35" fill="#eaf4ff" font-size="17" font-weight="700" font-family="Segoe UI, Arial">TETRIS</text>
           <g transform="translate(30 53)" font-family="Consolas, monospace" font-size="13" font-weight="700">
             <rect x="0" y="0" width="270" height="270" fill="#0b1c2f"/>
@@ -217,36 +217,38 @@
           <line x1="322" y1="53" x2="322" y2="324" stroke="#38506a"/>
           <g font-family="Segoe UI, Arial">
             <text x="348" y="78" fill="#56d0c0" font-size="13" font-weight="700">SCORE</text>
-            <text x="348" y="101" fill="#eaf4ff" font-size="14">Not tracked</text>
+            <text x="348" y="101" fill="#eaf4ff" font-size="14">300</text>
             <text x="348" y="139" fill="#56d0c0" font-size="13" font-weight="700">FALL SPEED</text>
-            <text x="348" y="162" fill="#eaf4ff" font-size="14">500 ms / step</text>
+            <text x="348" y="162" fill="#eaf4ff" font-size="14">480 ms / step</text>
             <text x="348" y="200" fill="#56d0c0" font-size="13" font-weight="700">STATUS</text>
             <text x="348" y="223" fill="#eaf4ff" font-size="14">Playing</text>
             <text x="348" y="261" fill="#56d0c0" font-size="13" font-weight="700">CONTROLS</text>
-            <text x="348" y="284" fill="#eaf4ff" font-size="13">A / D  Move</text>
-            <text x="348" y="303" fill="#eaf4ff" font-size="13">X      Drop</text>
-            <text x="348" y="322" fill="#eaf4ff" font-size="13">Q      Quit</text>
+            <text x="348" y="284" fill="#eaf4ff" font-size="13">W      Rotate</text>
+            <text x="348" y="303" fill="#eaf4ff" font-size="13">A / D  Left / Right</text>
+            <text x="348" y="322" fill="#eaf4ff" font-size="13">S      Soft drop</text>
+            <text x="348" y="341" fill="#eaf4ff" font-size="13">Space  Pause / Resume</text>
+            <text x="348" y="360" fill="#eaf4ff" font-size="13">R      Restart</text>
+            <text x="348" y="379" fill="#eaf4ff" font-size="13">C      Quit</text>
           </g>
         </svg>
-        <div class="caption">Hình 2. Sơ đồ minh họa bố cục: bàn chơi bên trái, thông tin căn theo hàng bên phải.</div>
+        <div class="caption">Hình 2. Sơ đồ minh họa bố cục: bàn chơi bên trái, thông tin căn theo hàng bên phải; số điểm/tốc độ chỉ là ví dụ.</div>
       </div>
       <div class="grid">
         <div class="card">
           <h3>Đã có</h3>
           <ul>
-            <li>Bàn chơi có viền; khối tự rơi theo nhịp 500 ms.</li>
-            <li>Kiểm tra va chạm khi đi trái, phải và xuống.</li>
+            <li>Bảy dạng khối; di chuyển, xoay 90 độ và rơi nhanh.</li>
+            <li>Xóa hàng đầy, cộng điểm và tăng tốc theo số hàng xóa.</li>
+            <li>Trạng thái Start, Playing, Pause, Game Over và Restart.</li>
             <li>Ô viền dùng <code>##</code>, khối dùng <code>[]</code>.</li>
-            <li>Bảng thông tin trình bày trạng thái và phím.</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Chưa được triển khai</h3>
+          <h3>Quy tắc điểm và tốc độ</h3>
           <ul>
-            <li>Xoay khối, xóa hàng và tính điểm.</li>
-            <li>Tăng tốc theo level và màn hình Game Over.</li>
-            <li>Bộ chọn hiện chỉ lấy 7 vị trí đầu của mảng khối (mẫu I/O lặp), chưa đưa đủ bảy dạng chuẩn vào ván chơi.</li>
-            <li>Điểm hiển thị “Not tracked” để tránh nhầm là có tính điểm.</li>
+            <li>1/2/3/4 hàng cùng lúc lần lượt được 100/300/500/800 điểm.</li>
+            <li>Mỗi hàng xóa làm thời gian rơi giảm 20 ms, tối thiểu 100 ms.</li>
+            <li>Tốc độ ban đầu là 500 ms; bảng bên phải hiển thị giá trị hiện tại.</li>
           </ul>
         </div>
       </div>
@@ -258,57 +260,59 @@
       <h2>Bắt đầu và điều khiển</h2>
       <p>Biên dịch chương trình trên Windows bằng MinGW g++ rồi chạy tệp thực thi từ cửa sổ Terminal hoặc Command Prompt.</p>
       <div class="card">
-        <p><strong>Biên dịch:</strong> <code>g++ -static main.cpp -o tetris.exe</code></p>
+        <p><strong>Biên dịch:</strong> <code>g++ -static *.cpp -o tetris.exe</code></p>
         <p><strong>Chạy:</strong> <code>.\tetris.exe</code> (PowerShell) hoặc <code>tetris.exe</code> (Command Prompt).</p>
       </div>
       <div class="figure">
         <svg viewBox="0 0 620 185" role="img" aria-labelledby="keysTitle keysDesc">
           <title id="keysTitle">Sơ đồ phím điều khiển</title>
-          <desc id="keysDesc">A đi trái, D đi phải, X cho khối rơi nhanh và Q thoát.</desc>
+          <desc id="keysDesc">W xoay, A và D di chuyển, S rơi nhanh, Space tạm dừng, R chơi lại, C thoát.</desc>
           <rect x="3" y="3" width="614" height="179" rx="14" fill="#f5f8fc" stroke="#d5deeb"/>
           <g font-family="Segoe UI, Arial" text-anchor="middle">
             <g transform="translate(85 43)">
               <rect x="0" y="0" width="62" height="55" rx="9" fill="#fff" stroke="#9eafc5" stroke-width="2"/>
-              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">A</text>
-              <text x="31" y="82" font-size="13" fill="#42516a">Sang trái</text>
+              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">W</text>
+              <text x="31" y="82" font-size="13" fill="#42516a">Xoay khối</text>
             </g>
             <g transform="translate(205 43)">
               <rect x="0" y="0" width="62" height="55" rx="9" fill="#fff" stroke="#9eafc5" stroke-width="2"/>
-              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">D</text>
-              <text x="31" y="82" font-size="13" fill="#42516a">Sang phải</text>
+              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">A/D</text>
+              <text x="31" y="82" font-size="13" fill="#42516a">Trái / phải</text>
             </g>
             <g transform="translate(325 43)">
               <rect x="0" y="0" width="62" height="55" rx="9" fill="#fff" stroke="#9eafc5" stroke-width="2"/>
-              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">X</text>
+              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">S</text>
               <text x="31" y="82" font-size="13" fill="#42516a">Rơi nhanh</text>
             </g>
             <g transform="translate(445 43)">
               <rect x="0" y="0" width="62" height="55" rx="9" fill="#fff" stroke="#9eafc5" stroke-width="2"/>
-              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">Q</text>
+              <text x="31" y="37" font-size="26" font-weight="700" fill="#163a63">C</text>
               <text x="31" y="82" font-size="13" fill="#42516a">Thoát game</text>
             </g>
           </g>
           <text x="310" y="159" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#5b6880">Nhấn trực tiếp khi cửa sổ console đang được chọn.</text>
         </svg>
-        <div class="caption">Hình 3. Bốn phím được phiên bản hiện tại xử lý.</div>
+        <div class="caption">Hình 3. Các phím chính; bảng bên cạnh liệt kê cả Space để tạm dừng và R để chơi lại.</div>
       </div>
       <table>
         <thead><tr><th>Phím</th><th>Tác dụng</th><th>Gợi ý sử dụng</th></tr></thead>
         <tbody>
-          <tr><td><kbd>A</kbd></td><td>Di chuyển khối sang trái</td><td>Giữ khối trong giới hạn hai bên bàn.</td></tr>
-          <tr><td><kbd>D</kbd></td><td>Di chuyển khối sang phải</td><td>Chọn cột trống trước khi khối chạm chướng ngại.</td></tr>
-          <tr><td><kbd>X</kbd></td><td>Cho khối đi xuống thêm một bước</td><td>Dùng khi muốn điều chỉnh nhanh vị trí rơi.</td></tr>
-          <tr><td><kbd>Q</kbd></td><td>Kết thúc chương trình</td><td>Nhấn khi cửa sổ console đang nhận bàn phím.</td></tr>
+          <tr><td><kbd>W</kbd></td><td>Xoay khối 90 độ</td><td>Khối chỉ xoay nếu vị trí mới không va chạm.</td></tr>
+          <tr><td><kbd>A</kbd> / <kbd>D</kbd></td><td>Di chuyển trái / phải</td><td>Chọn cột trước khi khối chạm chướng ngại.</td></tr>
+          <tr><td><kbd>S</kbd></td><td>Cho khối rơi nhanh hơn</td><td>Hữu ích khi đã chọn được vị trí.</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Tạm dừng / tiếp tục</td><td>Nhấn lại Space để tiếp tục.</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Bắt đầu lại ván</td><td>Dùng trong lúc chơi, tạm dừng hoặc Game Over.</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Thoát game</td><td>Kết thúc chương trình.</td></tr>
         </tbody>
       </table>
       <h3>Cách chơi một lượt</h3>
       <ol>
-        <li>Chạy chương trình và chờ khối xuất hiện trong khung.</li>
-        <li>Dùng <kbd>A</kbd> hoặc <kbd>D</kbd> để dịch chuyển khối; dùng <kbd>X</kbd> để cho khối xuống một bước.</li>
-        <li>Nếu phía dưới bị chặn, khối được giữ lại trên bàn; khối tiếp theo xuất hiện.</li>
-        <li>Tiếp tục sắp xếp khối và nhấn <kbd>Q</kbd> để thoát.</li>
+        <li>Ở màn hình bắt đầu, nhấn phím bất kỳ để chơi; nhấn <kbd>C</kbd> để thoát.</li>
+        <li>Dùng <kbd>A</kbd>/<kbd>D</kbd> để dịch chuyển, <kbd>W</kbd> để xoay và <kbd>S</kbd> để rơi nhanh.</li>
+        <li>Lấp đầy hàng để xóa hàng, nhận điểm và tăng tốc độ rơi.</li>
+        <li>Dùng <kbd>Space</kbd> để tạm dừng; <kbd>R</kbd> để chơi lại; sau Game Over, chọn <kbd>R</kbd> hoặc <kbd>C</kbd>.</li>
       </ol>
-      <div class="callout warning"><strong>Giới hạn của bản hiện tại:</strong> mỗi lần đọc chỉ xử lý một phím và bàn phím chỉ được kiểm tra theo nhịp game; phản hồi có thể chậm tối đa gần một nhịp rơi. Phiên bản này chưa có pause hoặc phím restart.</div>
+      <div class="callout warning"><strong>Mẹo:</strong> để ý tốc độ hiện tại trên bảng bên phải; khi tốc độ tăng, cần xoay và đặt khối sớm hơn. Nếu xoay sẽ va vào viền hoặc khối đã xếp, phép xoay bị từ chối.</div>
       <div class="footer"><span>Giữ cửa sổ console được chọn để nhập phím</span><span class="page-number">04 / 04</span></div>
     </section>
   </main>
