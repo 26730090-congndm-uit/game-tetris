@@ -84,6 +84,7 @@ void drawSidePanel(GameState state, int score, int speed) {
     drawLine(12, "R       Restart");
     drawLine(13, "C       Quit");
     gotoXY(col, 14); cout << border;
+    gotoXY(col, 15); cout << border;
 
     if (state == STATE_PAUSED) {
         drawLine(16, "GAME PAUSED");
@@ -95,6 +96,7 @@ void drawSidePanel(GameState state, int score, int speed) {
         drawLine(16, "");
         drawLine(17, "");
     }
+    gotoXY(col, 18); cout << border;
 }
 
 void drawGameOverScreen(int score) {

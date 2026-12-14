@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "tetris.h"
 #include "board.h"
 #include "ui.h"
@@ -98,13 +99,15 @@ void initBoard(){
 }
 
 void draw(){
-    gotoXY(0, 0);
+    std::string out;
     for (int i = 0; i < H; i++){
         for (int j = 0; j < W; j++){
-            if (board[i][j] == '#') cout << "##";
-            else if (board[i][j] == ' ') cout << "  ";
-            else cout << "[]";
+            if (board[i][j] == '#') out += "##";
+            else if (board[i][j] == ' ') out += "  ";
+            else out += "[]";
         }
-        cout << endl;
+        out += '\n';
     }
+    gotoXY(0, 0);
+    cout << out;
 }
