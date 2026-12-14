@@ -92,6 +92,7 @@ void block2Board(){
             if (blocks[b][i][j] != ' ')
                 board[y+i][x+j] = blocks[b][i][j];
 }
+// Xoá khối hiện tại khỏi bàn chơi trước khi di chuyển
 void boardDelBlock(){
     for (int i = 0; i < 4; i++ )
         for (int j = 0; j < 4; j++ )
