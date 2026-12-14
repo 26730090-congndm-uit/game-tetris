@@ -16,9 +16,9 @@ void clearScreen();
 void drawStartScreen();
 
 // Bảng thông số & hướng dẫn phím nằm bên phải bàn chơi
-void drawSidePanel(GameState state, int score = 0, int level = 1, int lines = 0);
+void drawSidePanel(GameState state, int score = 0);
 
 // Màn hình kết thúc (Game Over)
-void drawGameOverScreen(int score = 0, int level = 1, int lines = 0);
+void drawGameOverScreen(int score = 0);
 
 #endif // UI_H

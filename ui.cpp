@@ -48,7 +48,7 @@ void drawStartScreen() {
     cout << "--------------------------------------------" << endl;
 }
 
-void drawSidePanel(GameState state, int score, int level, int lines) {
+void drawSidePanel(GameState state, int score) {
     int col = W + 3; // Vẽ cách mép phải bàn chơi 3 khoảng trắng
 
     const char* statusText = "PLAYING";
@@ -60,29 +60,27 @@ void drawSidePanel(GameState state, int score, int level, int lines) {
     gotoXY(col, 2);  cout << "+-----------------------+";
     gotoXY(col, 3);  cout << "| Trang thai : " << statusText << "  |";
     gotoXY(col, 4);  cout << "| Diem (Score): " << score << "      ";
-    gotoXY(col, 5);  cout << "| Cap do (Lv) : " << level << "      ";
-    gotoXY(col, 6);  cout << "| Hang da xoa : " << lines << "      ";
-    gotoXY(col, 7);  cout << "+-----------------------+";
-    gotoXY(col, 8);  cout << "|      DIEU KHIEN       |";
-    gotoXY(col, 9);  cout << "|  W     : Xoay khoi    |";
-    gotoXY(col, 10); cout << "|  A / D : Trai / Phai  |";
-    gotoXY(col, 11); cout << "|  S     : Roi nhanh    |";
-    gotoXY(col, 12); cout << "|  Space : Tam dung     |";
-    gotoXY(col, 13); cout << "|  R     : Choi lai     |";
-    gotoXY(col, 14); cout << "|  C     : Thoat game   |";
-    gotoXY(col, 15); cout << "+-----------------------+";
+    gotoXY(col, 5);  cout << "+-----------------------+";
+    gotoXY(col, 6);  cout << "|      DIEU KHIEN       |";
+    gotoXY(col, 7);  cout << "|  W     : Xoay khoi    |";
+    gotoXY(col, 8);  cout << "|  A / D : Trai / Phai  |";
+    gotoXY(col, 9);  cout << "|  S     : Roi nhanh    |";
+    gotoXY(col, 10); cout << "|  Space : Tam dung     |";
+    gotoXY(col, 11); cout << "|  R     : Choi lai     |";
+    gotoXY(col, 12); cout << "|  C     : Thoat game   |";
+    gotoXY(col, 13); cout << "+-----------------------+";
 
     // Hiện khung thông báo nổi bật khi đang Pause
     if (state == STATE_PAUSED) {
-        gotoXY(col, 17); cout << ">>>  GAME DANG TAM DUNG  <<<";
-        gotoXY(col, 18); cout << "[Space] Tiep tuc | [R] Choi lai";
+        gotoXY(col, 15); cout << ">>>  GAME DANG TAM DUNG  <<<";
+        gotoXY(col, 16); cout << "[Space] Tiep tuc | [R] Choi lai";
     } else {
-        gotoXY(col, 17); cout << "                            ";
-        gotoXY(col, 18); cout << "                               ";
+        gotoXY(col, 15); cout << "                            ";
+        gotoXY(col, 16); cout << "                               ";
     }
 }
 
-void drawGameOverScreen(int score, int level, int lines) {
+void drawGameOverScreen(int score) {
     clearScreen();
     cout << "============================================" << endl;
     cout << "                                            " << endl;
@@ -92,8 +90,6 @@ void drawGameOverScreen(int score, int level, int lines) {
     cout << endl;
     cout << "  KET QUA VAN CHOI:" << endl;
     cout << "    - Diem so (Score) : " << score << endl;
-    cout << "    - Cap do (Level)  : " << level << endl;
-    cout << "    - Hang da xoa     : " << lines << endl;
     cout << endl;
     cout << "--------------------------------------------" << endl;
     cout << "    [R] : Choi lai tu dau (Restart)" << endl;

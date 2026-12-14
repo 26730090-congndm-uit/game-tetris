@@ -2,143 +2,124 @@
 #include <conio.h>
 #include <cstdlib>
 #include <ctime>
+#include <cctype>
+#include "tetris.h"
+#include "board.h"
+#include "game_logic.h"
+#include "ui.h"
 
 using namespace std;
-#define H 20
-#define W 15
-char board[H][W] = {};
 
-int x, y, b;
-char blocks[][4][4] ={
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '},
-         {' ','I',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'I','I','I','I'},
-         {' ',' ',' ',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','O','O',' '},
-         {' ','O','O',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','T',' ',' '},
-         {'T','T','T',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ','S','S',' '},
-         {'S','S',' ',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'Z','Z',' ',' '},
-         {' ','Z','Z',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {'J',' ',' ',' '},
-         {'J','J','J',' '},
-         {' ',' ',' ',' '}},
-        {{' ',' ',' ',' '},
-         {' ',' ','L',' '},
-         {'L','L','L',' '},
-         {' ',' ',' ',' '}}
-};
-// Kiểm tra khối hiện tại có di chuyển được tới (x+dx, y+dy) không
-bool canMove(int dx, int dy){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ') {
-                int xt = x + j + dx;
-                int yt = y + i + dy;
-                if (xt < 1 || xt >= W-1 || yt >= H-1 ) return false;
-                if (board[yt][xt] != ' ') return false;
-            }
-    return true;
-}
-// Ghi khối hiện tại vào bàn chơi
-void block2Board(){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ')
-                board[y+i][x+j] = blocks[b][i][j];
-}
-// Xoá khối hiện tại khỏi bàn chơi trước khi di chuyển
-void boardDelBlock(){
-    for (int i = 0; i < 4; i++ )
-        for (int j = 0; j < 4; j++ )
-            if (blocks[b][i][j] != ' ')
-                board[y+i][x+j] = ' ';
-}
-// Khởi tạo bàn chơi: viền là #, bên trong là ô trống
-void initBoard(){
-    for (int i = 0 ; i < H ; i++)
-        for (int j = 0 ; j < W ; j++)
-            if (i == 0 || i == H-1 || j ==0 || j == W-1) board[i][j] = '#';
-            else board[i][j] = ' ';
-}
-// Xoá màn hình và in lại toàn bộ bàn chơi
-void draw(){
-    system("cls");
-
-    for (int i = 0 ; i < H ; i++, cout<<endl)
-        for (int j = 0 ; j < W ; j++) cout<<board[i][j];
-}
-
-int main()
-{
-    srand(time(0));
-    x = 5; y = 0; b = rand()%7;
+// Hàm tiện ích khởi tạo / chơi lại ván mới:
+void resetGame(int& tick, int& score, int& speed) {
     initBoard();
-    // Vòng lặp game: xoá khối, đọc phím, cho khối rơi, vẽ lại
-    while (1){
-        boardDelBlock();
-        if (kbhit()){
-            char c = getch();
-            if (c == 'a' && canMove(-1,0)) x--;
-            if (c == 'd' && canMove( 1,0)) x++;
-            if (c == 'x' && canMove( 0,1)) y++;
-            if (c == 'q') break;
+    x = 5;
+    y = 1;
+    b = rand() % NUM_BLOCKS;
+    tick = 0;
+    score = 0;
+    speed = FALL_SPEED;
+    clearScreen();
+}
+
+int main() {
+    srand(time(0));
+    hideCursor();
+
+    GameState state = STATE_START;
+    int tick = 0;
+    int score = 0;
+    int speed = FALL_SPEED;
+    bool running = true;
+
+    drawStartScreen();
+
+    while (running) {
+        if (state == STATE_START) {
+            char c = tolower(getch());
+            if (c == KEY_QUIT) {
+                running = false;
+            } else {
+                resetGame(tick, score, speed);
+                state = STATE_PLAYING;
+            }
         }
-        if (canMove(0,1)) y++;
-        else{
+        else if (state == STATE_PLAYING) {
+            boardDelBlock();
+
+            if (kbhit()) {
+                char c = tolower(getch());
+                if (c == KEY_ROTATE) rotateBlock();
+                if (c == KEY_LEFT  && canMove(-1, 0)) x--;
+                if (c == KEY_RIGHT && canMove( 1, 0)) x++;
+                if (c == KEY_DOWN  && canMove( 0, 1)) y++;
+                if (c == KEY_PAUSE) {
+                    block2Board();
+                    state = STATE_PAUSED;
+                    draw();
+                    drawSidePanel(state, score);
+                    continue;
+                }
+                if (c == KEY_RESTART) {
+                    resetGame(tick, score, speed);
+                    continue;
+                }
+                if (c == KEY_QUIT) {
+                    running = false;
+                    break;
+                }
+            }
+
+            if (++tick >= speed / 50) {
+                tick = 0;
+                if (canMove(0, 1)) {
+                    y++;
+                } else {
+                    block2Board();
+                    removeLine(score, speed);
+
+                    // Sinh khối mới ở đỉnh bàn chơi
+                    x = 5;
+                    y = 1;
+                    b = rand() % NUM_BLOCKS;
+
+                    // Kiểm tra Game Over: khối mới không thể đặt vào bảng
+                    if (!canMove(0, 0)) {
+                        state = STATE_GAMEOVER;
+                        drawGameOverScreen(score);
+                        continue;
+                    }
+                }
+            }
+
             block2Board();
-            x = 5; y = 0; b = rand()%7;
+            draw();
+            drawSidePanel(state, score);
+            _sleep(50);
         }
-        block2Board();
-        draw();
-        _sleep(500);
+        else if (state == STATE_PAUSED) {
+            char c = tolower(getch());
+            if (c == KEY_PAUSE) {
+                state = STATE_PLAYING;
+            } else if (c == KEY_RESTART) {
+                resetGame(tick, score, speed);
+                state = STATE_PLAYING;
+            } else if (c == KEY_QUIT) {
+                running = false;
+            }
+        }
+        else if (state == STATE_GAMEOVER) {
+            char c = tolower(getch());
+            if (c == KEY_RESTART) {
+                resetGame(tick, score, speed);
+                state = STATE_PLAYING;
+            } else if (c == KEY_QUIT) {
+                running = false;
+            }
+        }
     }
+
+    clearScreen();
+    cout << "Cam on ban da choi Tetris 2026!" << endl;
     return 0;
 }
