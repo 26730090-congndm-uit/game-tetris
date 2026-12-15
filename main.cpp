@@ -103,6 +103,10 @@ int main() {
                     // Kiểm tra Game Over: khối mới không thể đặt vào bảng
                     if (!canMove(0, 0)) {
                         state = STATE_GAMEOVER;
+                        draw();
+                        drawSidePanel(state, score, speed, nextBlock);
+                        playGameOverEffect();
+                        while (_kbhit()) _getch(); // xoá phím bấm thừa trong lúc chạy hiệu ứng
                         drawGameOverScreen(score);
                         continue;
                     }
