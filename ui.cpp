@@ -6,6 +6,32 @@
 
 using namespace std;
 
+void setupConsole(int cols, int rows) {
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut == INVALID_HANDLE_VALUE) return;
+
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    if (!GetConsoleScreenBufferInfo(hOut, &csbi)) return;
+
+    COORD maxSize = GetLargestConsoleWindowSize(hOut);
+    if (maxSize.X > 0 && cols > maxSize.X) cols = maxSize.X;
+    if (maxSize.Y > 0 && rows > maxSize.Y) rows = maxSize.Y;
+
+    // Đảm bảo buffer đủ lớn trước khi chỉnh kích thước cửa sổ
+    COORD tmpBuf;
+    tmpBuf.X = (csbi.dwSize.X > cols) ? csbi.dwSize.X : (SHORT)cols;
+    tmpBuf.Y = (csbi.dwSize.Y > rows) ? csbi.dwSize.Y : (SHORT)rows;
+    SetConsoleScreenBufferSize(hOut, tmpBuf);
+
+    // Đặt kích thước cửa sổ vừa khớp khung game
+    SMALL_RECT winRect = {0, 0, (SHORT)(cols - 1), (SHORT)(rows - 1)};
+    SetConsoleWindowInfo(hOut, TRUE, &winRect);
+
+    // Thu gọn buffer khớp đúng kích thước cửa sổ để không bị cuộn lệch khung
+    COORD finalBuf = {(SHORT)cols, (SHORT)rows};
+    SetConsoleScreenBufferSize(hOut, finalBuf);
+}
+
 void hideCursor() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_CURSOR_INFO cursorInfo;

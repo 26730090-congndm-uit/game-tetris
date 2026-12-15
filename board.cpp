@@ -72,7 +72,7 @@ void draw(){
     for (int i = 0; i < H; i++){
         for (int j = 0; j < W; j++){
             if (board[i][j] == '#') out += "##";
-            else if (board[i][j] == ' ') out += " ";
+            else if (board[i][j] == ' ') out += "  ";
             else out += "[]";
         }
         out += '\n';

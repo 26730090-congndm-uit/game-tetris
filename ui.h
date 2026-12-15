@@ -3,6 +3,9 @@
 
 #include "tetris.h"
 
+// Cố định kích thước cửa sổ & bộ đệm console để tránh vỡ khung
+void setupConsole(int cols = 80, int rows = 30);
+
 // Ẩn con trỏ nhấp nháy trên console Windows
 void hideCursor();
 
