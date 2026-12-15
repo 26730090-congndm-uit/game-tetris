@@ -87,6 +87,7 @@ void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock) {
     const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
     if (state == STATE_PAUSED) statusText = "PAUSED";
+    else if (state == STATE_GAMEOVER) statusText = "GAME OVER";
 
     auto drawLine = [col](int row, const string& text) {
         gotoXY(col, row);
@@ -113,6 +114,9 @@ void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock) {
     if (state == STATE_PAUSED) {
         drawLine(16, "GAME PAUSED");
         drawLine(17, "Space: Resume | R: Restart");
+    } else if (state == STATE_GAMEOVER) {
+        drawLine(16, "GAME OVER!");
+        drawLine(17, "Dang chuyen ket qua...");
     } else {
         drawLine(16, "");
         drawLine(17, "");
@@ -128,6 +132,40 @@ void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock) {
         drawLine(21 + i, row);
     }
     gotoXY(col, 25); cout << border;
+}
+
+void playGameOverEffect() {
+    const int innerWidth = (W - 2) * 2;
+    const string fillRow(innerWidth, '#');
+
+    // Dừng màn hình một lúc để người chơi thấy vị trí thua
+    Sleep(450);
+
+    // Hiệu ứng lấp đầy bàn chơi từ dưới lên trên
+    for (int row = H - 2; row >= 1; row--) {
+        gotoXY(2, row);
+        cout << fillRow << flush;
+        Sleep(35);
+    }
+
+    // Nhấp nháy chữ GAME OVER ở giữa bàn chơi
+    const int midRow = H / 2;
+    const string banner = "   GAME OVER   ";
+    const int bannerCol = 2 + (innerWidth - (int)banner.size()) / 2;
+    const string maskBanner(banner.size(), '#');
+
+    for (int k = 0; k < 3; k++) {
+        gotoXY(bannerCol, midRow);
+        cout << banner << flush;
+        Sleep(250);
+        gotoXY(bannerCol, midRow);
+        cout << maskBanner << flush;
+        Sleep(150);
+    }
+
+    gotoXY(bannerCol, midRow);
+    cout << banner << flush;
+    Sleep(500);
 }
 
 void drawGameOverScreen(int score) {
