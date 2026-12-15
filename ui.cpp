@@ -56,7 +56,7 @@ void drawStartScreen() {
     cout << "--------------------------------------------" << endl;
 }
 
-void drawSidePanel(GameState state, int score, int speed, int nextB) {
+void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock) {
     const int col = W * 2 + 3;
     const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
@@ -98,7 +98,7 @@ void drawSidePanel(GameState state, int score, int speed, int nextB) {
     drawLine(20, "NEXT:");
     for (int i = 0; i < 4; i++) {
         string row = "  ";
-        for (int j = 0; j < 4; j++) row += (blocks[nextB][i][j] != ' ') ? "[]" : "  ";
+        for (int j = 0; j < 4; j++) row += (nextBlock->shape[i][j] != ' ') ? "[]" : "  ";
         drawLine(21 + i, row);
     }
     gotoXY(col, 25); cout << border;

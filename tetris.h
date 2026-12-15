@@ -1,6 +1,8 @@
 #ifndef TETRIS_H
 #define TETRIS_H
 
+#include "blocks.h"
+
 // Kích thước bàn chơi
 const int H = 20;
 const int W = 15;
@@ -34,8 +36,8 @@ enum GameState {
 
 // Khai báo extern cho bàn chơi và mảng 7 khối mẫu
 extern char board[H][W];
-extern char blocks[NUM_BLOCKS][4][4];
-extern int x, y, b;
-extern int nextB;   // loại khối kế tiếp (hiện ở ô NEXT)
+extern int x, y;
+extern Blocks* currentBlock;
+extern Blocks* nextBlock;
 
 #endif // TETRIS_H
