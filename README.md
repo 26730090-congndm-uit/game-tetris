@@ -4,7 +4,7 @@
 ## Cách build
 
 ```
-g++ -static *.cpp -o tetris.exe
+g++ -Wall -Wextra -static *.cpp -o tetris.exe
 ```
 
 ## Phím điều khiển
@@ -31,4 +31,4 @@ g++ -static *.cpp -o tetris.exe
 
 ## Giao diện hiển thị
 
-Mỗi ô được vẽ bằng hai ký tự console để cân đối hơn: `##` cho viền, `[]` cho khối và khoảng trắng cho ô trống. Bảng bên phải hiển thị trạng thái, điểm, tốc độ rơi và phím điều khiển.
+Mỗi ô được vẽ bằng hai ký tự console để cân đối hơn: `##` cho viền, `[]` cho khối và khoảng trắng cho ô trống. Bảng bên phải hiển thị trạng thái, điểm, tốc độ rơi và phím điều khiển. Thông báo Pause hoặc Game Over hiển thị trong khung riêng bên dưới bảng thông số.
