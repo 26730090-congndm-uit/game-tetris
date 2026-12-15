@@ -60,7 +60,7 @@ int main() {
                     block2Board();
                     state = STATE_PAUSED;
                     draw();
-                    drawSidePanel(state, score, speed);
+                    drawSidePanel(state, score, speed, nextB);
                     stateChanged = true;
                     break;
                 }
@@ -104,7 +104,7 @@ int main() {
 
             block2Board();
             draw();
-            drawSidePanel(state, score, speed);
+            drawSidePanel(state, score, speed, nextB);
             Sleep(FRAME_DELAY);
         }
         else if (state == STATE_PAUSED) {
