@@ -16,8 +16,10 @@ void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
     initBoard();
     x = 5;
     y = 1;
-    b = rand() % NUM_BLOCKS;
-    nextB = rand() % NUM_BLOCKS;
+    delete currentBlock;
+    delete nextBlock;
+    currentBlock = createBlock(rand() % NUM_BLOCKS);
+    nextBlock = createBlock(rand() % NUM_BLOCKS);
     lastFall = GetTickCount64();
     score = 0;
     speed = FALL_SPEED;
@@ -60,7 +62,7 @@ int main() {
                     block2Board();
                     state = STATE_PAUSED;
                     draw();
-                    drawSidePanel(state, score, speed, nextB);
+                    drawSidePanel(state, score, speed, nextBlock);
                     stateChanged = true;
                     break;
                 }
@@ -89,8 +91,9 @@ int main() {
                     // Sinh khối mới ở đỉnh bàn chơi
                     x = 5;
                     y = 1;
-                    b = nextB;
-                    nextB = rand() % NUM_BLOCKS;
+                    delete currentBlock;
+                    currentBlock = nextBlock;
+                    nextBlock = createBlock(rand() % NUM_BLOCKS);
 
                     // Kiểm tra Game Over: khối mới không thể đặt vào bảng
                     if (!canMove(0, 0)) {
@@ -104,7 +107,7 @@ int main() {
 
             block2Board();
             draw();
-            drawSidePanel(state, score, speed, nextB);
+            drawSidePanel(state, score, speed, nextBlock);
             Sleep(FRAME_DELAY);
         }
         else if (state == STATE_PAUSED) {
@@ -132,5 +135,8 @@ int main() {
 
     clearScreen();
     cout << "Cam on ban da choi Tetris 2026!" << endl;
+
+    delete currentBlock;
+    delete nextBlock;
     return 0;
 }
