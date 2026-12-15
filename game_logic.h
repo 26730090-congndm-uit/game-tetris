@@ -21,6 +21,7 @@ inline void updateSpeed(int& speed, int linesCleared) {
 // Xoá các hàng đầy, dồn hàng trên xuống, rồi cập nhật điểm và tốc độ rơi
 inline void removeLine(int& score, int& speed) {
     int linesCleared = 0;
+    int writeRow = H - 2;
 
     for (int i = H - 2; i >= 1; i--) {
         bool isFull = true;
@@ -32,22 +33,31 @@ inline void removeLine(int& score, int& speed) {
         }
         if (isFull) {
             linesCleared++;
-            for (int ii = i; ii > 1; ii--) {
-                for (int jj = 1; jj <= W - 2; jj++) {
-                    board[ii][jj] = board[ii - 1][jj];
+        } else {
+            if (writeRow != i) {
+                for (int j = 1; j <= W - 2; j++) {
+                    board[writeRow][j] = board[i][j];
                 }
             }
-            for (int jj = 1; jj <= W - 2; jj++) {
-                board[1][jj] = ' ';
-            }
-            i++;
-            draw();
-            Sleep(CLEAR_DELAY);
+            writeRow--;
         }
     }
 
-    updateScore(score, linesCleared);
-    updateSpeed(speed, linesCleared);
+    // Điền trống các hàng trên cùng sau khi dồn xuống
+    for (int i = writeRow; i >= 1; i--) {
+        for (int j = 1; j <= W - 2; j++) {
+            board[i][j] = ' ';
+        }
+    }
+
+    if (linesCleared > 0) {
+        draw();
+        // Xoá nhiều dòng cùng lúc thì rút ngắn thời gian dừng để phản hồi nhanh hơn
+        int delay = (linesCleared > 1) ? (CLEAR_DELAY / 2) : CLEAR_DELAY;
+        Sleep(delay);
+        updateScore(score, linesCleared);
+        updateSpeed(speed, linesCleared);
+    }
 }
 
 #endif // GAME_LOGIC_H
