@@ -58,7 +58,11 @@ int main() {
                 if (c == KEY_ROTATE) rotateBlock();
                 if (c == KEY_LEFT  && canMove(-1, 0)) x--;
                 if (c == KEY_RIGHT && canMove( 1, 0)) x++;
-                if (c == KEY_DOWN  && canMove( 0, 1)) y++;
+                if (c == KEY_DOWN) {
+                    for (int step = 0; step < SOFT_DROP_STEP && canMove(0, 1); step++) {
+                        y++;
+                    }
+                }
                 if (c == KEY_PAUSE) {
                     block2Board();
                     state = STATE_PAUSED;
