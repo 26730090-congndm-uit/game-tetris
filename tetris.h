@@ -36,5 +36,6 @@ enum GameState {
 extern char board[H][W];
 extern char blocks[NUM_BLOCKS][4][4];
 extern int x, y, b;
+extern int nextB;   // loại khối kế tiếp (hiện ở ô NEXT)
 
 #endif // TETRIS_H

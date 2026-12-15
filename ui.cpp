@@ -56,7 +56,7 @@ void drawStartScreen() {
     cout << "--------------------------------------------" << endl;
 }
 
-void drawSidePanel(GameState state, int score, int speed) {
+void drawSidePanel(GameState state, int score, int speed, int nextB) {
     const int col = W * 2 + 3;
     const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
@@ -92,6 +92,16 @@ void drawSidePanel(GameState state, int score, int speed) {
         drawLine(17, "");
     }
     gotoXY(col, 18); cout << border;
+
+    // Ô NEXT: luôn vẽ đủ 4 hàng của mẫu 4x4 để ghi đè sạch hình khối trước
+    gotoXY(col, 19); cout << border;
+    drawLine(20, "NEXT:");
+    for (int i = 0; i < 4; i++) {
+        string row = "  ";
+        for (int j = 0; j < 4; j++) row += (blocks[nextB][i][j] != ' ') ? "[]" : "  ";
+        drawLine(21 + i, row);
+    }
+    gotoXY(col, 25); cout << border;
 }
 
 void drawGameOverScreen(int score) {

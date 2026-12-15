@@ -8,6 +8,7 @@ using namespace std;
 
 char board[H][W] = {};
 int x, y, b;
+int nextB;
 char blocks[7][4][4] = {
     // I
     {{' ',' ',' ',' '},
