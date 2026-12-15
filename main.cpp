@@ -28,6 +28,7 @@ void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
 
 int main() {
     srand(time(0));
+    setupConsole();
     hideCursor();
 
     GameState state = STATE_START;
