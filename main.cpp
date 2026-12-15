@@ -17,6 +17,7 @@ void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
     x = 5;
     y = 1;
     b = rand() % NUM_BLOCKS;
+    nextB = rand() % NUM_BLOCKS;
     lastFall = GetTickCount64();
     score = 0;
     speed = FALL_SPEED;
@@ -88,7 +89,8 @@ int main() {
                     // Sinh khối mới ở đỉnh bàn chơi
                     x = 5;
                     y = 1;
-                    b = rand() % NUM_BLOCKS;
+                    b = nextB;
+                    nextB = rand() % NUM_BLOCKS;
 
                     // Kiểm tra Game Over: khối mới không thể đặt vào bảng
                     if (!canMove(0, 0)) {
