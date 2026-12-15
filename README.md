@@ -21,7 +21,7 @@ g++ -static *.cpp -o tetris.exe
 - `main.cpp`: vòng lặp game chính
 - `tetris.h`: hằng số, enum, khai báo dùng chung
 - `board.h/.cpp`: bàn chơi, khối, di chuyển/xoay, vẽ bàn
-- `game_logic.h`: xoá hàng, tính điểm/cấp độ, game over
+- `game_logic.h`: xoá hàng, tính điểm, tăng tốc độ rơi
 - `ui.h/.cpp`: màn hình start/game over, bảng thông số
 
 ## Yêu cầu
