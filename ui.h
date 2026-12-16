@@ -3,6 +3,9 @@
 
 #include "tetris.h"
 
+// Cố định kích thước cửa sổ & bộ đệm console để tránh vỡ khung
+void setupConsole(int cols = 80, int rows = 30);
+
 // Ẩn con trỏ nhấp nháy trên console Windows
 void hideCursor();
 
@@ -16,7 +19,10 @@ void clearScreen();
 void drawStartScreen();
 
 // Bảng thông số & hướng dẫn phím nằm bên phải bàn chơi
-void drawSidePanel(GameState state, int score, int speed, int nextB);
+void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock);
+
+// Hiệu ứng dừng màn hình và thông báo thua ngay trên bàn chơi trước khi chuyển sang Game Over
+void playGameOverEffect();
 
 // Màn hình kết thúc (Game Over)
 void drawGameOverScreen(int score = 0);

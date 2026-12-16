@@ -6,6 +6,32 @@
 
 using namespace std;
 
+void setupConsole(int cols, int rows) {
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut == INVALID_HANDLE_VALUE) return;
+
+    CONSOLE_SCREEN_BUFFER_INFO csbi;
+    if (!GetConsoleScreenBufferInfo(hOut, &csbi)) return;
+
+    COORD maxSize = GetLargestConsoleWindowSize(hOut);
+    if (maxSize.X > 0 && cols > maxSize.X) cols = maxSize.X;
+    if (maxSize.Y > 0 && rows > maxSize.Y) rows = maxSize.Y;
+
+    // Đảm bảo buffer đủ lớn trước khi chỉnh kích thước cửa sổ
+    COORD tmpBuf;
+    tmpBuf.X = (csbi.dwSize.X > cols) ? csbi.dwSize.X : (SHORT)cols;
+    tmpBuf.Y = (csbi.dwSize.Y > rows) ? csbi.dwSize.Y : (SHORT)rows;
+    SetConsoleScreenBufferSize(hOut, tmpBuf);
+
+    // Đặt kích thước cửa sổ vừa khớp khung game
+    SMALL_RECT winRect = {0, 0, (SHORT)(cols - 1), (SHORT)(rows - 1)};
+    SetConsoleWindowInfo(hOut, TRUE, &winRect);
+
+    // Thu gọn buffer khớp đúng kích thước cửa sổ để không bị cuộn lệch khung
+    COORD finalBuf = {(SHORT)cols, (SHORT)rows};
+    SetConsoleScreenBufferSize(hOut, finalBuf);
+}
+
 void hideCursor() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     CONSOLE_CURSOR_INFO cursorInfo;
@@ -56,11 +82,12 @@ void drawStartScreen() {
     cout << "--------------------------------------------" << endl;
 }
 
-void drawSidePanel(GameState state, int score, int speed, int nextB) {
+void drawSidePanel(GameState state, int score, int speed, Blocks* nextBlock) {
     const int col = W * 2 + 3;
     const char* border = "+-----------------------------+";
     const char* statusText = "PLAYING";
     if (state == STATE_PAUSED) statusText = "PAUSED";
+    else if (state == STATE_GAMEOVER) statusText = "GAME OVER";
 
     auto drawLine = [col](int row, const string& text) {
         gotoXY(col, row);
@@ -87,6 +114,9 @@ void drawSidePanel(GameState state, int score, int speed, int nextB) {
     if (state == STATE_PAUSED) {
         drawLine(16, "GAME PAUSED");
         drawLine(17, "Space: Resume | R: Restart");
+    } else if (state == STATE_GAMEOVER) {
+        drawLine(16, "GAME OVER!");
+        drawLine(17, "Dang chuyen ket qua...");
     } else {
         drawLine(16, "");
         drawLine(17, "");
@@ -98,10 +128,44 @@ void drawSidePanel(GameState state, int score, int speed, int nextB) {
     drawLine(20, "NEXT:");
     for (int i = 0; i < 4; i++) {
         string row = "  ";
-        for (int j = 0; j < 4; j++) row += (blocks[nextB][i][j] != ' ') ? "[]" : "  ";
+        for (int j = 0; j < 4; j++) row += (nextBlock->shape[i][j] != ' ') ? "[]" : "  ";
         drawLine(21 + i, row);
     }
     gotoXY(col, 25); cout << border;
+}
+
+void playGameOverEffect() {
+    const int innerWidth = (W - 2) * 2;
+    const string fillRow(innerWidth, '#');
+
+    // Dừng màn hình một lúc để người chơi thấy vị trí thua
+    Sleep(450);
+
+    // Hiệu ứng lấp đầy bàn chơi từ dưới lên trên
+    for (int row = H - 2; row >= 1; row--) {
+        gotoXY(2, row);
+        cout << fillRow << flush;
+        Sleep(35);
+    }
+
+    // Nhấp nháy chữ GAME OVER ở giữa bàn chơi
+    const int midRow = H / 2;
+    const string banner = "   GAME OVER   ";
+    const int bannerCol = 2 + (innerWidth - (int)banner.size()) / 2;
+    const string maskBanner(banner.size(), '#');
+
+    for (int k = 0; k < 3; k++) {
+        gotoXY(bannerCol, midRow);
+        cout << banner << flush;
+        Sleep(250);
+        gotoXY(bannerCol, midRow);
+        cout << maskBanner << flush;
+        Sleep(150);
+    }
+
+    gotoXY(bannerCol, midRow);
+    cout << banner << flush;
+    Sleep(500);
 }
 
 void drawGameOverScreen(int score) {

@@ -16,8 +16,10 @@ void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
     initBoard();
     x = 5;
     y = 1;
-    b = rand() % NUM_BLOCKS;
-    nextB = rand() % NUM_BLOCKS;
+    delete currentBlock;
+    delete nextBlock;
+    currentBlock = createBlock(rand() % NUM_BLOCKS);
+    nextBlock = createBlock(rand() % NUM_BLOCKS);
     lastFall = GetTickCount64();
     score = 0;
     speed = FALL_SPEED;
@@ -26,6 +28,7 @@ void resetGame(ULONGLONG& lastFall, int& score, int& speed) {
 
 int main() {
     srand(time(0));
+    setupConsole();
     hideCursor();
 
     GameState state = STATE_START;
@@ -55,12 +58,16 @@ int main() {
                 if (c == KEY_ROTATE) rotateBlock();
                 if (c == KEY_LEFT  && canMove(-1, 0)) x--;
                 if (c == KEY_RIGHT && canMove( 1, 0)) x++;
-                if (c == KEY_DOWN  && canMove( 0, 1)) y++;
+                if (c == KEY_DOWN) {
+                    for (int step = 0; step < SOFT_DROP_STEP && canMove(0, 1); step++) {
+                        y++;
+                    }
+                }
                 if (c == KEY_PAUSE) {
                     block2Board();
                     state = STATE_PAUSED;
                     draw();
-                    drawSidePanel(state, score, speed, nextB);
+                    drawSidePanel(state, score, speed, nextBlock);
                     stateChanged = true;
                     break;
                 }
@@ -89,12 +96,17 @@ int main() {
                     // Sinh khối mới ở đỉnh bàn chơi
                     x = 5;
                     y = 1;
-                    b = nextB;
-                    nextB = rand() % NUM_BLOCKS;
+                    delete currentBlock;
+                    currentBlock = nextBlock;
+                    nextBlock = createBlock(rand() % NUM_BLOCKS);
 
                     // Kiểm tra Game Over: khối mới không thể đặt vào bảng
                     if (!canMove(0, 0)) {
                         state = STATE_GAMEOVER;
+                        draw();
+                        drawSidePanel(state, score, speed, nextBlock);
+                        playGameOverEffect();
+                        while (_kbhit()) _getch(); // xoá phím bấm thừa trong lúc chạy hiệu ứng
                         drawGameOverScreen(score);
                         continue;
                     }
@@ -104,7 +116,7 @@ int main() {
 
             block2Board();
             draw();
-            drawSidePanel(state, score, speed, nextB);
+            drawSidePanel(state, score, speed, nextBlock);
             Sleep(FRAME_DELAY);
         }
         else if (state == STATE_PAUSED) {
@@ -132,5 +144,8 @@ int main() {
 
     clearScreen();
     cout << "Cam on ban da choi Tetris 2026!" << endl;
+
+    delete currentBlock;
+    delete nextBlock;
     return 0;
 }
